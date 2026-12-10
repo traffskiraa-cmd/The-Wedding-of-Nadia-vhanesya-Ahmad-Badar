@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#263c32">
+  <title>The Wedding of Nadia Vhanesya & Ahmad Badar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="opening" id="opening">
+    <div class="opening-bg"></div>
+    <div class="opening-petals" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="opening-card reveal-open">
+      <p class="eyebrow">THE WEDDING OF</p>
+      <h1>Nadia Vhanesya <span>&</span> Ahmad Badar</h1>
+      <p class="opening-date">Minggu, 27 Desember 2026</p>
+      <p class="to-text">Kepada Yth.<br><strong>Tamu Undangan</strong></p>
+      <button class="open-button" id="openInvitation">Buka Undangan</button>
+    </div>
+  </div>
+
+  <div class="wedding-petals" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="wedding-glow" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="wedding-blooms" aria-hidden="true">
+    <span class="bloom bloom-rose"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="bloom bloom-lilac"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="bloom bloom-champagne"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+
+  <nav class="nav" id="nav">
+    <a href="#home" class="nav-link active">Beranda</a>
+    <a href="#couple" class="nav-link">Mempelai</a>
+    <a href="#event" class="nav-link">Acara</a>
+    <a href="#music" class="nav-link">Musik</a>
+    <a href="#gift" class="nav-link">Amplop</a>
+    <a href="#rsvp" class="nav-link">RSVP</a>
+    <a href="#guestbook" class="nav-link">Ucapan</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-frame" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow light">THE WEDDING OF</p>
+        <h1>Nadia Vhanesya <span>&</span> Ahmad Badar</h1>
+        <p class="hero-caption">Dengan penuh rasa syukur, kami mengundang Anda untuk merayakan hari bahagia kami.</p>
+        <div class="hero-date">
+          <p>27 · 12 · 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="couple section" id="couple">
+      <p class="section-kicker">Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa</p>
+      <h2 class="section-title">Kami Mengundang Anda</h2>
+      <p class="section-copy">Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.</p>
+
+      <div class="couple-grid">
+        <article class="person reveal">
+          <p class="person-role">MEMPELAI PERTAMA</p>
+          <h3>Nadia Vhanesya</h3>
+          <p>Putri pertama dari</p>
+          <strong>Bapak As Madi & Almh Ibu Pujiyati</strong>
+          <a class="social-link" href="https://instagram.com/nadyavvh" target="_blank" rel="noopener">@nadyavvh</a>
+        </article>
+
+        <div class="ampersand reveal">&</div>
+
+        <article class="person reveal">
+          <p class="person-role">MEMPELAI KEDUA</p>
+          <h3>Ahmad Badar</h3>
+          <p>Putra kedua dari</p>
+          <strong>Alm Bapak Mahfudin & Ibu Nurlatifah</strong>
+          <a class="social-link" href="https://instagram.com/ahmadbadar07" target="_blank" rel="noopener">@ahmadbadar07</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="quote-ornament" aria-hidden="true">❦</div>
+      <div class="quote-content reveal">
+        <blockquote>“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan-pasangan untukmu...”</blockquote>
+        <cite>— QS. Ar-Rum: 21 —</cite>
+      </div>
+    </section>
+
+    <section class="music-section section" id="music">
+      <p class="section-kicker">IRINGAN KENANGAN</p>
+      <h2 class="section-title">Sebuah Lagu untuk Hari Bahagia</h2>
+      <p class="section-copy">“Sampai Jadi Debu” — Banda Neira.</p>
+      <div class="audio-player-shell">
+        <audio id="weddingAudio" controls preload="metadata" aria-label="Sampai Jadi Debu oleh Banda Neira">
+          <source src="assets/audio/sampai-jadi-debu.mp4" type="audio/mp4">
+          Browser Anda tidak mendukung pemutar audio.
+        </audio>
+      </div>
+      <p class="music-note" id="musicStatus" role="status" aria-live="polite">
+        Musik akan dicoba otomatis saat undangan dibuka, mulai sekitar detik ke-35.
+      </p>
+    </section>
+
+    <section class="event section" id="event">
+      <p class="section-kicker">WAKTU & TEMPAT</p>
+      <h2 class="section-title">Rangkaian Acara</h2>
+
+      <div class="countdown" aria-label="Hitung mundur menuju acara">
+        <div><strong id="days">000</strong><span>Hari</span></div>
+        <div><strong id="hours">00</strong><span>Jam</span></div>
+        <div><strong id="minutes">00</strong><span>Menit</span></div>
+        <div><strong id="seconds">00</strong><span>Detik</span></div>
+      </div>
+
+      <div class="event-grid">
+        <article class="event-card reveal">
+          <p class="event-label">AKAD NIKAH</p>
+          <h3>Minggu, 27 Desember 2026</h3>
+          <p>08.00 WIB s/d Selesai</p>
+          <hr>
+          <h4>Rumah Mempelai Wanita</h4>
+          <p>Jl. Dusun VI Kali Langit, Desa Bantan Pelita, Kecamatan Buay Pemuka Peliung, Kabupaten Ogan Komering Ulu Timur.<br>Sumatera Selatan</p>
+          <a class="map-button" href="https://maps.app.goo.gl/L8TQxabqYso5nugr5" target="_blank" rel="noopener">Lihat Lokasi</a>
+        </article>
+
+        <article class="event-card reveal">
+          <p class="event-label">RESEPSI</p>
+          <h3>Minggu, 27 Desember 2026</h3>
+          <p>10.00 WIB s/d Selesai</p>
+          <hr>
+          <h4>Rumah Mempelai Wanita</h4>
+          <p>Jl. Dusun VI Kali Langit, Desa Bantan Pelita, Kecamatan Buay Pemuka Peliung, Kabupaten Ogan Komering Ulu Timur.<br>Sumatera Selatan</p>
+          <a class="map-button" href="https://maps.app.goo.gl/L8TQxabqYso5nugr5" target="_blank" rel="noopener">Lihat Lokasi</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="gift-section section" id="gift">
+      <div class="gift-card reveal">
+        <p class="section-kicker">TANDA KASIH</p>
+        <h2 class="section-title">Amplop Online</h2>
+        <p class="section-copy">Doa restu Anda merupakan hadiah terindah bagi kami. Jika berkenan berbagi tanda kasih, dapat disampaikan melalui rekening berikut.</p>
+        <div class="bank-details">
+          <span class="bank-name">SeaBank</span>
+          <strong id="accountNumber">901953028451</strong>
+          <button type="button" class="copy-button" id="copyAccount">Salin Nomor Rekening</button>
+          <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rsvp section" id="rsvp">
+      <div class="rsvp-card reveal">
+        <p class="section-kicker">RSVP</p>
+        <h2 class="section-title">Konfirmasi Kehadiran</h2>
+        <p class="section-copy">Mohon konfirmasi kehadiran Anda sebelum tanggal 27 Desember 2026.</p>
+        <form id="rsvpForm">
+          <label>Nama Lengkap<input type="text" name="name" placeholder="Masukkan nama Anda" required></label>
+          <label>Jumlah Tamu
+            <input type="number" name="guests" min="1" step="1" value="1" required inputmode="numeric">
+          </label>
+          <fieldset>
+            <legend>Konfirmasi Kehadiran</legend>
+            <label class="radio"><input type="radio" name="attendance" value="Hadir" required> <span>Hadir</span></label>
+            <label class="radio"><input type="radio" name="attendance" value="Tidak Hadir"> <span>Tidak Hadir</span></label>
+          </fieldset>
+          <label>Ucapan & Doa<textarea name="message" rows="4" maxlength="500" placeholder="Tulis ucapan terbaik untuk kami..."></textarea></label>
+          <button type="submit" class="submit-button">Konfirmasi</button>
+        </form>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="guestbook section" id="guestbook">
+      <div class="guestbook-heading">
+        <p class="section-kicker">DOA & KEHADIRAN</p>
+        <h2 class="section-title">Ucapan dari Para Tamu</h2>
+        <p class="section-copy">Terima kasih atas doa dan konfirmasi Anda. Daftar ini menampilkan ucapan serta status kehadiran yang dibagikan oleh para tamu.</p>
+      </div>
+      <p class="guestbook-status" id="guestbookStatus" role="status" aria-live="polite">Memuat ucapan...</p>
+      <div class="guestbook-list" id="guestbookList" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <h2>Nadia Vhanesya <span>&</span> Ahmad Badar</h2>
+    <p>Merupakan kehormatan dan kebahagiaan bagi kami atas kehadiran Anda.</p>
+    <small>Made with love · 2026</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
