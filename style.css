@@ -405,12 +405,28 @@ footer h2 {
 }
 
 .opening-card h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
   margin: 12px 0;
   font-size: clamp(42px, 8vw, 64px);
   line-height: 1;
 }
 
-.opening-card h1 span,
+.opening-card h1 .couple-title-name {
+  display: block;
+  color: #fffdf8;
+  font-size: .82em;
+}
+
+.opening-card h1 .couple-title-amp {
+  display: block;
+  color: #d9c78c;
+  font-size: .52em;
+  line-height: 1;
+}
+
 .hero h1 span,
 footer h2 span {
   color: #d9c78c;
@@ -587,6 +603,11 @@ footer::after {
   margin: 16px 0;
   font-size: clamp(48px, 9vw, 88px);
   line-height: 1;
+}
+
+.hero-content h1.hero-title-amp {
+  margin: 3px 0;
+  font-size: clamp(28px, 5vw, 48px);
 }
 
 .hero-caption {
@@ -1331,10 +1352,13 @@ footer::after {
 }
 
 .account-number {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 34px;
-  letter-spacing: .035em;
-  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: .02em;
+  white-space: nowrap;
 }
 
 .bank-account .copy-button,
@@ -2112,7 +2136,7 @@ textarea:focus-visible {
   }
 
   .account-number {
-    font-size: 30px;
+    font-size: clamp(15px, 4.2vw, 17px);
   }
 
   .quote-section::before,
@@ -2276,7 +2300,7 @@ textarea:focus-visible {
     text-shadow: 0 7px 28px rgba(14, 20, 17, .22);
   }
 
-  .opening-card h1 span {
+  .opening-card h1 .couple-title-amp {
     display: inline-block;
     color: #e4c891;
     text-shadow: 0 0 24px rgba(228, 200, 145, .26);
