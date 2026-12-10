@@ -4,18 +4,33 @@ document.body.classList.add('locked');
 const SUPABASE_URL = 'https://oywenckvksmkpygfgszg.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_KfJOsbM7EOo2AG4FaUSXzA_MpXK_z4q';
 const GUESTBOOK_TABLE = 'guestbook_entries';
-const MUSIC_START_SECONDS = 35;
+const MUSIC_START_SECONDS = 171;
 
 const opening = document.getElementById('opening');
 const openButton = document.getElementById('openInvitation');
 const weddingAudio = document.getElementById('weddingAudio');
+const musicToggle = document.getElementById('musicToggle');
 const musicStatus = document.getElementById('musicStatus');
 let invitationOpened = false;
 let musicStartAttempted = false;
 let metadataWaitRegistered = false;
 
+function updateMusicToggle(isPlaying) {
+  musicToggle.classList.toggle('is-playing', isPlaying);
+  musicToggle.setAttribute('aria-pressed', String(isPlaying));
+  musicToggle.setAttribute('aria-label', isPlaying ? 'Jeda musik' : 'Putar musik');
+  musicToggle.title = isPlaying ? 'Jeda musik' : 'Putar musik';
+}
+
+function pauseWeddingMusic() {
+  if (!weddingAudio.paused) {
+    weddingAudio.pause();
+    musicStatus.textContent = 'Musik dijeda karena halaman tidak aktif.';
+  }
+}
+
 function startWeddingMusic() {
-  if (!invitationOpened || musicStartAttempted) return;
+  if (!invitationOpened || musicStartAttempted || document.hidden || !document.hasFocus()) return;
 
   if (weddingAudio.readyState < HTMLMediaElement.HAVE_METADATA) {
     musicStatus.textContent = 'Audio sedang disiapkan. Pemutaran akan dicoba sebentar lagi...';
@@ -35,18 +50,26 @@ function startWeddingMusic() {
   weddingAudio.currentTime = introSkipped ? MUSIC_START_SECONDS : 0;
 
   weddingAudio.play().catch(error => {
+    if (error.name === 'AbortError') return;
     console.error('Audio tidak dapat diputar otomatis:', error);
-    musicStatus.textContent = 'Autoplay diblokir browser. Tekan Play pada pemutar musik.';
+    musicStatus.textContent = 'Autoplay diblokir browser. Tekan ikon musik untuk memutar.';
   });
 }
 
 weddingAudio.addEventListener('play', () => {
+  updateMusicToggle(true);
   musicStatus.textContent = weddingAudio.currentTime >= MUSIC_START_SECONDS
     ? 'Sedang memutar “Sampai Jadi Debu” setelah intro.'
     : 'Sedang memutar “Sampai Jadi Debu” dari awal.';
 });
 
+weddingAudio.addEventListener('pause', () => {
+  updateMusicToggle(false);
+  if (!weddingAudio.ended) musicStatus.textContent = 'Musik dijeda.';
+});
+
 weddingAudio.addEventListener('ended', () => {
+  updateMusicToggle(false);
   musicStatus.textContent = 'Lagu selesai.';
 });
 
@@ -55,10 +78,31 @@ weddingAudio.addEventListener('error', () => {
   musicStatus.textContent = 'File musik tidak dapat dimuat. Periksa file audio di proyek.';
 });
 
+musicToggle.addEventListener('click', () => {
+  if (weddingAudio.paused) {
+    weddingAudio.play().catch(error => {
+      if (error.name === 'AbortError') return;
+      console.error('Audio tidak dapat diputar:', error);
+      musicStatus.textContent = 'Musik tidak dapat diputar. Periksa file audio di proyek.';
+    });
+  } else {
+    weddingAudio.pause();
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') pauseWeddingMusic();
+});
+document.addEventListener('freeze', pauseWeddingMusic);
+window.addEventListener('pagehide', pauseWeddingMusic);
+window.addEventListener('blur', pauseWeddingMusic);
+
 openButton.addEventListener('click', () => {
   opening.classList.add('hide');
   document.body.classList.remove('locked');
   nav.classList.add('show');
+  musicToggle.classList.add('show');
+  musicToggle.disabled = false;
   invitationOpened = true;
   startWeddingMusic();
 });
@@ -243,16 +287,19 @@ rsvpForm.addEventListener('submit', async event => {
   }
 });
 
-document.getElementById('copyAccount').addEventListener('click', async () => {
-  const number = document.getElementById('accountNumber').textContent.trim();
-  const status = document.getElementById('copyStatus');
-  try {
-    await navigator.clipboard.writeText(number);
-    status.textContent = 'Nomor rekening berhasil disalin.';
-  } catch (error) {
-    console.error('Gagal menyalin nomor rekening:', error);
-    status.textContent = `Tidak dapat menyalin otomatis. Silakan salin: ${number}`;
-  }
+document.querySelectorAll('.bank-account .copy-button').forEach(button => {
+  button.addEventListener('click', async () => {
+    const bankAccount = button.closest('.bank-account');
+    const number = bankAccount.querySelector('.account-number').textContent.trim();
+    const status = bankAccount.querySelector('.copy-status');
+    try {
+      await navigator.clipboard.writeText(number);
+      status.textContent = 'Nomor rekening berhasil disalin.';
+    } catch (error) {
+      console.error('Gagal menyalin nomor rekening:', error);
+      status.textContent = `Tidak dapat menyalin otomatis. Silakan salin: ${number}`;
+    }
+  });
 });
 
 loadGuestbook();

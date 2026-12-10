@@ -44,11 +44,26 @@
     <a href="#home" class="nav-link active">Beranda</a>
     <a href="#couple" class="nav-link">Mempelai</a>
     <a href="#event" class="nav-link">Acara</a>
-    <a href="#music" class="nav-link">Musik</a>
     <a href="#gift" class="nav-link">Amplop</a>
     <a href="#rsvp" class="nav-link">RSVP</a>
     <a href="#guestbook" class="nav-link">Ucapan</a>
   </nav>
+
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Putar musik" aria-pressed="false" title="Putar musik" disabled>
+    <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+    <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M7 5h4v14H7zM15 5h4v14h-4z" />
+    </svg>
+  </button>
+  <audio id="weddingAudio" preload="metadata" aria-label="Sampai Jadi Debu oleh Banda Neira">
+    <source src="assets/audio/sampai-jadi-debu.mp4" type="audio/mp4">
+    Browser Anda tidak mendukung pemutar audio.
+  </audio>
+  <p class="visually-hidden" id="musicStatus" role="status" aria-live="polite">
+    Musik akan dicoba otomatis saat undangan dibuka, mulai sekitar menit ke-2:51.
+  </p>
 
   <main>
     <section class="hero" id="home">
@@ -70,21 +85,27 @@
 
       <div class="couple-grid">
         <article class="person reveal">
-          <p class="person-role">MEMPELAI PERTAMA</p>
-          <h3>Nadia Vhanesya</h3>
-          <p>Putri pertama dari</p>
-          <strong>Bapak As Madi & Almh Ibu Pujiyati</strong>
-          <a class="social-link" href="https://instagram.com/nadyavvh" target="_blank" rel="noopener">@nadyavvh</a>
+          <p class="person-role">MEMPELAI PRIA</p>
+          <div class="portrait-frame">
+            <img class="person-photo" src="assets/images/ahmad-badar.jpeg" alt="Foto Ahmad Badar">
+          </div>
+          <h3>Ahmad Badar</h3>
+          <p>Putra kedua dari</p>
+          <strong>Alm Bapak Mahfudin & Ibu Nurlatifah</strong>
+          <a class="social-link" href="https://instagram.com/ahmadbadar07" target="_blank" rel="noopener">@ahmadbadar07</a>
         </article>
 
         <div class="ampersand reveal">&</div>
 
         <article class="person reveal">
-          <p class="person-role">MEMPELAI KEDUA</p>
-          <h3>Ahmad Badar</h3>
-          <p>Putra kedua dari</p>
-          <strong>Alm Bapak Mahfudin & Ibu Nurlatifah</strong>
-          <a class="social-link" href="https://instagram.com/ahmadbadar07" target="_blank" rel="noopener">@ahmadbadar07</a>
+          <p class="person-role">MEMPELAI WANITA</p>
+          <div class="portrait-frame">
+            <img class="person-photo" src="assets/images/nadia-vhanesya.jpeg" alt="Foto Nadia Vhanesya">
+          </div>
+          <h3>Nadia Vhanesya</h3>
+          <p>Putri pertama dari</p>
+          <strong>Bapak As Madi & Almh Ibu Pujiyati</strong>
+          <a class="social-link" href="https://instagram.com/nadyavvh" target="_blank" rel="noopener">@nadyavvh</a>
         </article>
       </div>
     </section>
@@ -95,21 +116,6 @@
         <blockquote>“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan-pasangan untukmu...”</blockquote>
         <cite>— QS. Ar-Rum: 21 —</cite>
       </div>
-    </section>
-
-    <section class="music-section section" id="music">
-      <p class="section-kicker">IRINGAN KENANGAN</p>
-      <h2 class="section-title">Sebuah Lagu untuk Hari Bahagia</h2>
-      <p class="section-copy">“Sampai Jadi Debu” — Banda Neira.</p>
-      <div class="audio-player-shell">
-        <audio id="weddingAudio" controls preload="metadata" aria-label="Sampai Jadi Debu oleh Banda Neira">
-          <source src="assets/audio/sampai-jadi-debu.mp4" type="audio/mp4">
-          Browser Anda tidak mendukung pemutar audio.
-        </audio>
-      </div>
-      <p class="music-note" id="musicStatus" role="status" aria-live="polite">
-        Musik akan dicoba otomatis saat undangan dibuka, mulai sekitar detik ke-35.
-      </p>
     </section>
 
     <section class="event section" id="event">
@@ -151,11 +157,31 @@
         <p class="section-kicker">TANDA KASIH</p>
         <h2 class="section-title">Amplop Online</h2>
         <p class="section-copy">Doa restu Anda merupakan hadiah terindah bagi kami. Jika berkenan berbagi tanda kasih, dapat disampaikan melalui rekening berikut.</p>
-        <div class="bank-details">
-          <span class="bank-name">SeaBank</span>
-          <strong id="accountNumber">901953028451</strong>
-          <button type="button" class="copy-button" id="copyAccount">Salin Nomor Rekening</button>
-          <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+        <div class="bank-accounts">
+          <div class="bank-account">
+            <span class="bank-icon-frame">
+              <img class="bank-icon" src="assets/images/seabank-logo.png" alt="Logo SeaBank">
+            </span>
+            <div class="bank-account-info">
+              <span class="bank-name">SeaBank</span>
+              <span class="bank-recipient">a/n Nadia Vhanesya</span>
+              <strong class="account-number">901953028451</strong>
+            </div>
+            <button type="button" class="copy-button">Salin Nomor Rekening</button>
+            <p class="copy-status" aria-live="polite"></p>
+          </div>
+          <div class="bank-account">
+            <span class="bank-icon-frame bank-icon-frame-bca">
+              <img class="bank-icon" src="assets/images/bca-logo.jpeg" alt="Logo BCA">
+            </span>
+            <div class="bank-account-info">
+              <span class="bank-name">BCA</span>
+              <span class="bank-recipient">a/n Ahmad Badar</span>
+              <strong class="account-number">2170526123</strong>
+            </div>
+            <button type="button" class="copy-button">Salin Nomor Rekening</button>
+            <p class="copy-status" aria-live="polite"></p>
+          </div>
         </div>
       </div>
     </section>
