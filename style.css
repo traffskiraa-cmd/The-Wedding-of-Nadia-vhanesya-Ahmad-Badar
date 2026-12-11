@@ -3119,10 +3119,10 @@ textarea:focus-visible {
   height: 58px;
   padding: 0 13px;
   border: 1px solid rgba(255, 255, 255, .82);
-  border-radius: 999px;
-  background: linear-gradient(145deg, #344c3e, #66556e 58%, #9a6d7f);
-  box-shadow: 0 8px 24px rgba(65, 47, 67, .25);
-  color: #fff;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #dfc98f, #b89a64);
+  box-shadow: 0 6px 18px rgba(65, 47, 67, .18);
+  color: #263c32;
   font: 600 11px "Manrope", sans-serif;
   cursor: pointer;
   transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
@@ -3144,7 +3144,7 @@ textarea:focus-visible {
 }
 
 .auto-scroll-toggle.is-paused {
-  background: linear-gradient(145deg, #806b82, #9a6d7f);
+  background: linear-gradient(145deg, #e1eadf, #a9bcae);
 }
 
 /* PENYESUAIAN TEMPO: pohon dan teks muncul lebih lembut */
@@ -3243,18 +3243,18 @@ textarea:focus-visible {
   .auto-scroll-toggle {
     right: 14px;
     bottom: 84px;
-    min-width: 48px;
-    width: 48px;
+    min-width: 84px;
+    width: auto;
     height: 48px;
-    padding: 0;
+    padding: 0 12px;
   }
 
-  .auto-scroll-label {
-    display: none;
+  .auto-scroll-toggle .auto-scroll-label {
+    display: inline;
   }
 
   .music-toggle {
-    right: 72px;
+    right: 108px;
     bottom: 84px;
   }
 
@@ -3326,6 +3326,10 @@ textarea:focus-visible {
   }
 
   .falling-petals span:nth-child(n+5) {
+    display: block;
+  }
+
+  .falling-petals span:nth-child(n+7) {
     display: none;
   }
 
@@ -3333,6 +3337,8 @@ textarea:focus-visible {
   .falling-petals span:nth-child(2) { left: 38%; }
   .falling-petals span:nth-child(3) { left: 64%; }
   .falling-petals span:nth-child(4) { left: 88%; }
+  .falling-petals span:nth-child(5) { left: 25%; }
+  .falling-petals span:nth-child(6) { left: 75%; }
 
   .wedding-glow span {
     width: clamp(180px, 36vw, 280px);
@@ -3371,15 +3377,24 @@ textarea:focus-visible {
     display: none;
   }
 
-  .bloom::before,
+  .bloom::before {
+    animation: bloom-ring 32s linear infinite;
+    box-shadow: none;
+  }
+
   .bloom::after {
-    animation: none;
+    animation: bloom-center-pulse 7s ease-in-out infinite alternate;
     box-shadow: none;
   }
 
   .bloom i {
     animation-duration: 10s;
     box-shadow: none;
+  }
+
+  .quote-ornament {
+    animation: ornament-sway 8s ease-in-out infinite;
+    text-shadow: none;
   }
 
   .gallery-frame {

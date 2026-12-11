@@ -323,7 +323,7 @@
   const paintButton = () => {
     const icon = toggle.querySelector('.auto-scroll-icon');
     const label = toggle.querySelector('.auto-scroll-label');
-    icon.textContent = running ? 'Ⅱ' : '▶';
+    icon.textContent = '↕';
     label.textContent = running ? 'Auto' : 'Lanjut';
     toggle.setAttribute('aria-pressed', String(!running));
     toggle.setAttribute('aria-label', running ? 'Jeda auto-scroll' : 'Lanjutkan auto-scroll');
@@ -374,10 +374,12 @@
   });
 
   // Manual scrolling pauses auto-scroll so it never fights the visitor.
-  ['wheel', 'touchstart'].forEach(type => {
-    window.addEventListener(type, stop, { passive: true });
-  });
+  window.addEventListener('wheel', stop, { passive: true });
+  window.addEventListener('touchstart', event => {
+    if (!toggle.contains(event.target)) stop();
+  }, { passive: true });
   window.addEventListener('keydown', event => {
+    if (toggle.contains(event.target)) return;
     if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) stop();
   });
   document.querySelectorAll('.nav-link').forEach(link => {
