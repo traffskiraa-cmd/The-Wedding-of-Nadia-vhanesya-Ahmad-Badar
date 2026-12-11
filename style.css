@@ -1333,7 +1333,7 @@ footer::after {
   }
 
   50% {
-    transform: translateY(-5px);
+    transform: translateY(-14px);
   }
 }
 
@@ -1496,7 +1496,7 @@ footer::after {
   }
 
   50% {
-    transform: translateY(-4px);
+    transform: translateY(-12px);
   }
 }
 
@@ -2561,10 +2561,7 @@ textarea:focus-visible {
     font-size: 52px;
   }
 
-  .wedding-petals,
-  .falling-petals,
-  .wedding-glow,
-  .wedding-blooms {
+  .wedding-petals {
     display: none;
   }
 
@@ -2603,6 +2600,12 @@ textarea:focus-visible {
   .hero-date {
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
+  }
+
+  .nav {
+    background: linear-gradient(110deg, rgba(255, 249, 246, .82), rgba(250, 247, 252, .82));
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
   }
 
   .section {
@@ -3144,22 +3147,6 @@ textarea:focus-visible {
   background: linear-gradient(145deg, #806b82, #9a6d7f);
 }
 
-@media (max-width: 740px) {
-  .auto-scroll-toggle {
-    right: 14px;
-    bottom: 82px;
-    min-width: 52px;
-    height: 52px;
-    padding: 0 11px;
-  }
-
-  .music-toggle {
-    right: 14px;
-    bottom: 148px;
-  }
-}
-
-
 /* PENYESUAIAN TEMPO: pohon dan teks muncul lebih lembut */
 .hero.is-active .hero-content {
   animation: sakura-text-gentle-reveal 1.9s cubic-bezier(.2,.65,.25,1) .55s both;
@@ -3253,6 +3240,24 @@ textarea:focus-visible {
 }
 
 @media (max-width: 800px) {
+  .auto-scroll-toggle {
+    right: 14px;
+    bottom: 84px;
+    min-width: 48px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+  }
+
+  .auto-scroll-label {
+    display: none;
+  }
+
+  .music-toggle {
+    right: 72px;
+    bottom: 84px;
+  }
+
   .opening.hide::before,
   .opening.hide::after,
   .opening.hide .opening-bg,
@@ -3311,5 +3316,85 @@ textarea:focus-visible {
 
   .music-toggle {
     animation-duration: 8s;
+  }
+
+  .falling-petals span {
+    width: 9px;
+    height: 13px;
+    filter: none;
+    animation-duration: 30s;
+  }
+
+  .falling-petals span:nth-child(n+5) {
+    display: none;
+  }
+
+  .falling-petals span:nth-child(1) { left: 12%; }
+  .falling-petals span:nth-child(2) { left: 38%; }
+  .falling-petals span:nth-child(3) { left: 64%; }
+  .falling-petals span:nth-child(4) { left: 88%; }
+
+  .wedding-glow span {
+    width: clamp(180px, 36vw, 280px);
+    filter: blur(14px);
+    mix-blend-mode: normal;
+    opacity: .3;
+    animation-duration: 42s;
+    will-change: auto;
+  }
+
+  .wedding-glow span:nth-child(3) {
+    display: none;
+  }
+
+  .bloom {
+    width: 140px;
+    filter: none;
+    opacity: .36;
+    animation-duration: 12s;
+    will-change: auto;
+  }
+
+  .bloom-rose {
+    top: -24px;
+    right: -20px;
+  }
+
+  .bloom-lilac {
+    bottom: -20px;
+    left: -20px;
+    opacity: .46;
+    animation-delay: -8s;
+  }
+
+  .bloom:nth-child(n+3) {
+    display: none;
+  }
+
+  .bloom::before,
+  .bloom::after {
+    animation: none;
+    box-shadow: none;
+  }
+
+  .bloom i {
+    animation-duration: 10s;
+    box-shadow: none;
+  }
+
+  .gallery-frame {
+    animation: gallery-frame-float 6s ease-in-out infinite;
+  }
+
+  .gallery-card:nth-child(2) .gallery-frame { animation-delay: -1.5s; }
+  .gallery-card:nth-child(3) .gallery-frame { animation-delay: -3s; }
+  .gallery-card:nth-child(4) .gallery-frame { animation-delay: -4.5s; }
+
+  .portrait-frame {
+    animation: portrait-frame-float 6s ease-in-out infinite;
+  }
+
+  .couple-grid > .person:last-child .portrait-frame {
+    animation-delay: -6s;
   }
 }
