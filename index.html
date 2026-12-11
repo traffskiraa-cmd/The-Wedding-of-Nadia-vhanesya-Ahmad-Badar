@@ -100,8 +100,8 @@
 <section class="hero" id="home">
   <div class="hero-frame" aria-hidden="true"></div>
   <div class="hero-scenery" aria-hidden="true">
-    <img class="hero-sakura-canopy" src="assets/images/sakura-canopy.png" alt="" decoding="async">
-    <img class="hero-sakura-grove" src="assets/images/sakura-grove.png" alt="" decoding="async" fetchpriority="high">
+    <img class="hero-sakura-canopy" data-src="assets/images/sakura-canopy.png" alt="" decoding="async">
+    <img class="hero-sakura-grove" data-src="assets/images/sakura-grove.png" alt="" decoding="async">
 
     <div class="hero-scene-petals">
       <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -311,7 +311,8 @@
 (() => {
   const opening = document.getElementById('opening');
   const toggle = document.getElementById('autoScrollToggle');
-  if (!opening || !toggle) return;
+  const musicToggle = document.getElementById('musicToggle');
+  if (!opening || !toggle || !musicToggle) return;
 
   let running = false;
   let started = false;
@@ -376,10 +377,10 @@
   // Manual scrolling pauses auto-scroll so it never fights the visitor.
   window.addEventListener('wheel', stop, { passive: true });
   window.addEventListener('touchstart', event => {
-    if (!toggle.contains(event.target)) stop();
+    if (!toggle.contains(event.target) && !musicToggle.contains(event.target)) stop();
   }, { passive: true });
   window.addEventListener('keydown', event => {
-    if (toggle.contains(event.target)) return;
+    if (toggle.contains(event.target) || musicToggle.contains(event.target)) return;
     if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) stop();
   });
   document.querySelectorAll('.nav-link').forEach(link => {

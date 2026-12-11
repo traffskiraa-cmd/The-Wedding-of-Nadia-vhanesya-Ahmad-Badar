@@ -123,6 +123,10 @@ openButton.addEventListener('click', () => {
   invitationOpened = true;
   openButton.disabled = true;
   opening.classList.add('hide');
+  hero.querySelectorAll('img[data-src]').forEach(image => {
+    image.src = image.dataset.src;
+    image.removeAttribute('data-src');
+  });
   hero.classList.add('is-active');
   nav.classList.add('show');
   musicToggle.classList.add('show');
