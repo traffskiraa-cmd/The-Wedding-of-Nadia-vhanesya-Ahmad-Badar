@@ -37,6 +37,7 @@ function startWeddingMusic() {
 
   if (weddingAudio.readyState < HTMLMediaElement.HAVE_METADATA) {
     musicStatus.textContent = 'Audio sedang disiapkan. Pemutaran akan dicoba sebentar lagi...';
+
     if (!metadataWaitRegistered) {
       metadataWaitRegistered = true;
       weddingAudio.addEventListener('loadedmetadata', () => {
@@ -47,34 +48,29 @@ function startWeddingMusic() {
     return;
   }
 
-  musicStartAttempted = true;
-
   const targetTime = MUSIC_START_SECONDS;
 
   if (!Number.isFinite(weddingAudio.duration) || weddingAudio.duration <= targetTime) {
-    musicStartAttempted = false;
-    musicStatus.textContent = 'Posisi awal musik belum dapat dipastikan. Periksa file audio.';
+    musicStatus.textContent = 'Durasi audio tidak sesuai. Periksa file musik.';
+    console.error('Durasi audio:', weddingAudio.duration);
     return;
   }
 
-  const playAudio = () => {
+  musicStartAttempted = true;
+  musicStatus.textContent = 'Menyiapkan musik dari menit 2:51...';
+
+  const playFromTarget = () => {
+    weddingAudio.removeEventListener('seeked', playFromTarget);
+
     weddingAudio.play().catch(error => {
       if (error.name === 'AbortError') return;
-      console.error('Audio tidak dapat diputar otomatis:', error);
+
+      console.error('Audio tidak dapat diputar:', error);
       musicStatus.textContent = 'Autoplay diblokir browser. Tekan ikon musik untuk memutar.';
     });
   };
 
-  if (Math.abs(weddingAudio.currentTime - targetTime) < 0.5) {
-    playAudio();
-    return;
-  }
-
-  const handleSeeked = () => {
-    playAudio();
-  };
-
-  weddingAudio.addEventListener('seeked', handleSeeked, { once: true });
+  weddingAudio.addEventListener('seeked', playFromTarget, { once: true });
   weddingAudio.currentTime = targetTime;
 }
 
