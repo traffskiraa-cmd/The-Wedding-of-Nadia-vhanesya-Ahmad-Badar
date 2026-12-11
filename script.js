@@ -35,7 +35,7 @@ function startWeddingMusic() {
   if (!invitationOpened || musicStartAttempted || document.hidden || !document.hasFocus()) return;
 
   if (weddingAudio.readyState < HTMLMediaElement.HAVE_METADATA) {
-    musicStatus.textContent = 'Audio sedang disiapkan. Pemutaran akan dicoba sebentar lagi...';
+    musicStatus.textContent = 'Audio sedang disiapkan. Pemutaran akan dicoba sebentar lagi..';
     if (!metadataWaitRegistered) {
       metadataWaitRegistered = true;
       weddingAudio.addEventListener('loadedmetadata', () => {
