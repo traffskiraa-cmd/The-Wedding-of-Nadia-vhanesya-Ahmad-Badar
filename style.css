@@ -2578,7 +2578,8 @@ textarea:focus-visible {
   }
 
   .opening-card {
-    backdrop-filter: none;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
   }
 
   .gallery-frame,
@@ -2591,8 +2592,8 @@ textarea:focus-visible {
   }
 
   .bank-account {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
     background: linear-gradient(145deg, rgba(255, 255, 255, .9), rgba(235, 245, 250, .72));
     box-shadow: 0 6px 16px rgba(83, 63, 81, .08);
   }
@@ -2600,8 +2601,8 @@ textarea:focus-visible {
   .nav,
   .music-toggle,
   .hero-date {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
   }
 
   .section {
@@ -3143,17 +3144,18 @@ textarea:focus-visible {
   background: linear-gradient(145deg, #806b82, #9a6d7f);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 740px) {
   .auto-scroll-toggle {
     right: 14px;
-    bottom: 18px;
+    bottom: 82px;
     min-width: 52px;
     height: 52px;
     padding: 0 11px;
   }
 
-  .hero.is-active .hero-content {
-    animation-delay: .45s;
+  .music-toggle {
+    right: 14px;
+    bottom: 148px;
   }
 }
 
@@ -3262,24 +3264,52 @@ textarea:focus-visible {
   }
 
   .opening-card {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
   }
 
   .opening-bg,
-  .opening-bg::before,
-  .opening-bg::after,
-  .opening-petals span,
   .opening-card::before,
   .opening-card::after,
-  .section-kicker::before,
-  .section-kicker::after,
   .section-title::after,
-  .rsvp::before,
-  .rsvp::after,
-  .music-toggle,
   .music-toggle.is-playing::before,
   .music-toggle.is-playing::after {
     animation: none;
+  }
+
+  .opening-bg::before,
+  .opening-bg::after {
+    animation-duration: 36s;
+  }
+
+  .opening-petals span {
+    animation-duration: 28s;
+    box-shadow: none;
+    filter: none;
+  }
+
+  .opening-petals span:nth-child(n+5) {
+    display: none;
+  }
+
+  .opening::before,
+  .opening::after {
+    animation-duration: 18s;
+    text-shadow: none;
+  }
+
+  .section-kicker::before,
+  .section-kicker::after {
+    animation-duration: 7s;
+  }
+
+  .rsvp::before,
+  .rsvp::after {
+    animation-duration: 20s;
+    text-shadow: none;
+  }
+
+  .music-toggle {
+    animation-duration: 8s;
   }
 }
