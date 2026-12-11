@@ -8,6 +8,7 @@ const MUSIC_START_SECONDS = 171;
 
 const opening = document.getElementById('opening');
 const openButton = document.getElementById('openInvitation');
+const hero = document.getElementById('home');
 const weddingAudio = document.getElementById('weddingAudio');
 const musicToggle = document.getElementById('musicToggle');
 const musicStatus = document.getElementById('musicStatus');
@@ -98,13 +99,17 @@ window.addEventListener('pagehide', pauseWeddingMusic);
 window.addEventListener('blur', pauseWeddingMusic);
 
 openButton.addEventListener('click', () => {
+  if (invitationOpened) return;
+
+  invitationOpened = true;
+  openButton.disabled = true;
   opening.classList.add('hide');
-  document.body.classList.remove('locked');
+  hero.classList.add('is-active');
   nav.classList.add('show');
   musicToggle.classList.add('show');
   musicToggle.disabled = false;
-  invitationOpened = true;
   startWeddingMusic();
+  document.body.classList.remove('locked');
 });
 
 const nav = document.getElementById('nav');

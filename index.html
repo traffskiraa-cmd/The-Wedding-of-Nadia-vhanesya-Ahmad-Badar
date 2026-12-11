@@ -9,6 +9,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Perlambat lagi kemunculan foto-foto berbingkai saja. */
+    .person.reveal,
+    .gallery-card.reveal,
+    .person.reveal .portrait-frame,
+    .gallery-card.reveal .gallery-frame,
+    .person.reveal .person-photo,
+    .gallery-card.reveal .gallery-frame img {
+      transition-duration: 3.2s !important;
+      animation-duration: 3.2s !important;
+      transition-timing-function: ease-in-out !important;
+      animation-timing-function: ease-in-out !important;
+    }
+  </style>
 </head>
 <body>
   <div class="opening" id="opening">
@@ -38,15 +52,22 @@
   <div class="wedding-glow" aria-hidden="true">
     <span></span><span></span><span></span>
   </div>
+  <div class="falling-petals" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
   <div class="wedding-blooms" aria-hidden="true">
     <span class="bloom bloom-rose"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <span class="bloom bloom-lilac"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <span class="bloom bloom-champagne"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="bloom bloom-blush"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="bloom bloom-peach"><i></i><i></i><i></i><i></i><i></i><i></i></span>
   </div>
 
   <nav class="nav" id="nav">
     <a href="#home" class="nav-link active">Beranda</a>
     <a href="#couple" class="nav-link">Mempelai</a>
+    <a href="#gallery" class="nav-link">Galeri</a>
     <a href="#event" class="nav-link">Acara</a>
     <a href="#gift" class="nav-link">Amplop</a>
     <a href="#rsvp" class="nav-link">RSVP</a>
@@ -61,6 +82,11 @@
       <path d="M7 5h4v14H7zM15 5h4v14h-4z" />
     </svg>
   </button>
+  <button class="auto-scroll-toggle" id="autoScrollToggle" type="button"
+    aria-label="Jeda auto-scroll" aria-pressed="false" title="Jeda auto-scroll">
+    <span class="auto-scroll-icon" aria-hidden="true">Ⅱ</span>
+    <span class="auto-scroll-label">Auto</span>
+  </button>
   <audio id="weddingAudio" preload="metadata" aria-label="Sampai Jadi Debu oleh Banda Neira">
     <source src="assets/audio/sampai-jadi-debu.mp4" type="audio/mp4">
     Browser Anda tidak mendukung pemutar audio.
@@ -70,19 +96,30 @@
   </p>
 
   <main>
-    <section class="hero" id="home">
-      <div class="hero-frame" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="eyebrow light">THE WEDDING OF</p>
-        <h1>Ahmad Badar</h1>
-        <h1 class="hero-title-amp"><span>&</span></h1>
-        <h1>Nadia Vhanesya</h1>
-        <p class="hero-caption">Dengan penuh rasa syukur, kami mengundang Anda untuk merayakan hari bahagia kami.</p>
-        <div class="hero-date">
-          <p>27 · 12 · 2026</p>
-        </div>
-      </div>
-    </section>
+    
+<section class="hero" id="home">
+  <div class="hero-frame" aria-hidden="true"></div>
+  <div class="hero-scenery" aria-hidden="true">
+    <img class="hero-sakura-grove" src="assets/images/sakura-grove.png" alt="" decoding="async" fetchpriority="high">
+
+    <div class="hero-scene-petals">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow light">THE WEDDING OF</p>
+    <h1>Ahmad Badar</h1>
+    <h1 class="hero-title-amp"><span>&</span></h1>
+    <h1>Nadia Vhanesya</h1>
+    <p class="hero-caption">Dengan penuh rasa syukur, kami mengundang Anda untuk merayakan hari bahagia kami.</p>
+    <div class="hero-date">
+      <p>27 · 12 · 2026</p>
+    </div>
+  </div>
+</section>
+
 
     <section class="couple section" id="couple">
       <p class="section-kicker">Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa</p>
@@ -113,6 +150,44 @@
           <strong>Bapak As Madi & Almh Ibu Pujiyati</strong>
           <a class="social-link" href="https://instagram.com/nadyavvh" target="_blank" rel="noopener">@nadyavvh</a>
         </article>
+      </div>
+    </section>
+
+    <section class="gallery-section section" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-heading reveal">
+        <p class="section-kicker">MOMEN KAMI</p>
+        <h2 class="section-title" id="gallery-title">Galeri Kenangan</h2>
+        <p class="section-copy">Potret kecil dari perjalanan menuju hari bahagia yang ingin kami kenang selamanya.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card reveal">
+          <div class="gallery-frame">
+            <img src="assets/images/gallery-1.jpeg" alt="Ahmad dan Nadia berpose dalam busana adat pengantin" loading="lazy" decoding="async">
+          </div>
+          <figcaption><span class="gallery-number" aria-hidden="true">01</span> Dalam balutan adat yang penuh makna</figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal">
+          <div class="gallery-frame">
+            <img src="assets/images/gallery-2.jpeg" alt="Potret dekat Ahmad dan Nadia bersama" loading="lazy" decoding="async">
+          </div>
+          <figcaption><span class="gallery-number" aria-hidden="true">02</span> Senyum untuk hari yang istimewa</figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal">
+          <div class="gallery-frame">
+            <img src="assets/images/gallery-3.jpeg" alt="Ahmad duduk dan Nadia berdiri di sampingnya" loading="lazy" decoding="async">
+          </div>
+          <figcaption><span class="gallery-number" aria-hidden="true">03</span> Bersama menuju cerita baru</figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal">
+          <div class="gallery-frame">
+            <img src="assets/images/gallery-4.jpeg" alt="Ahmad dan Nadia berdiri berdampingan dengan busana adat" loading="lazy" decoding="async">
+          </div>
+          <figcaption><span class="gallery-number" aria-hidden="true">04</span> Awal dari kisah selamanya</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -169,7 +244,6 @@
               <img class="bank-icon" src="assets/images/seabank-logo.png" alt="Logo SeaBank">
             </span>
             <div class="bank-account-info">
-              <span class="bank-name">SeaBank</span>
               <span class="bank-recipient">a/n Nadia Vhanesya</span>
               <strong class="account-number">901953028451</strong>
             </div>
@@ -177,11 +251,10 @@
             <p class="copy-status" aria-live="polite"></p>
           </div>
           <div class="bank-account">
-            <span class="bank-icon-frame bank-icon-frame-bca">
-              <img class="bank-icon" src="assets/images/bca-logo.jpeg" alt="Logo BCA">
+            <span class="bank-icon-frame">
+              <img class="bank-icon" src="assets/images/bca-logo.png" alt="Logo BCA">
             </span>
             <div class="bank-account-info">
-              <span class="bank-name">BCA</span>
               <span class="bank-recipient">a/n Ahmad Badar</span>
               <strong class="account-number">2170526123</strong>
             </div>
@@ -221,7 +294,7 @@
         <p class="section-copy">Terima kasih atas doa dan konfirmasi Anda. Daftar ini menampilkan ucapan serta status kehadiran yang dibagikan oleh para tamu.</p>
       </div>
       <p class="guestbook-status" id="guestbookStatus" role="status" aria-live="polite">Memuat ucapan...</p>
-      <div class="guestbook-list" id="guestbookList" aria-live="polite"></div>
+      <div class="guestbook-list" id="guestbookList" role="region" aria-label="Daftar ucapan tamu" aria-live="polite" tabindex="0"></div>
     </section>
 
   </main>
@@ -233,5 +306,97 @@
   </footer>
 
   <script src="script.js"></script>
+<script>
+(() => {
+  const opening = document.getElementById('opening');
+  const toggle = document.getElementById('autoScrollToggle');
+  if (!opening || !toggle) return;
+
+  let running = false;
+  let started = false;
+  let frameId = 0;
+  let previousTime = 0;
+  let previousScrollBehavior = '';
+  const speed = 70; // pixels per second
+
+  const paintButton = () => {
+    const icon = toggle.querySelector('.auto-scroll-icon');
+    const label = toggle.querySelector('.auto-scroll-label');
+    icon.textContent = running ? 'Ⅱ' : '▶';
+    label.textContent = running ? 'Auto' : 'Lanjut';
+    toggle.setAttribute('aria-pressed', String(!running));
+    toggle.setAttribute('aria-label', running ? 'Jeda auto-scroll' : 'Lanjutkan auto-scroll');
+    toggle.title = running ? 'Jeda auto-scroll' : 'Lanjutkan auto-scroll';
+    toggle.classList.toggle('is-paused', !running);
+  };
+
+  const stop = () => {
+    running = false;
+    if (frameId) cancelAnimationFrame(frameId);
+    frameId = 0;
+    previousTime = 0;
+    document.documentElement.style.scrollBehavior = previousScrollBehavior;
+    paintButton();
+  };
+
+  const tick = (time) => {
+    if (!running) return;
+    if (!previousTime) previousTime = time;
+    // Gunakan waktu frame aktual agar gerakan tetap konsisten dan tidak tersendat.
+    const delta = Math.min(time - previousTime, 50);
+    previousTime = time;
+
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (window.scrollY >= maxScroll - 2) {
+      stop();
+      return;
+    }
+
+    window.scrollBy(0, speed * delta / 1000);
+    frameId = requestAnimationFrame(tick);
+  };
+
+  const start = () => {
+    if (running) return;
+    previousScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    running = true;
+    started = true;
+    previousTime = 0;
+    paintButton();
+    frameId = requestAnimationFrame(tick);
+  };
+
+  toggle.addEventListener('click', () => {
+    if (running) stop();
+    else start();
+  });
+
+  // Manual scrolling pauses auto-scroll so it never fights the visitor.
+  ['wheel', 'touchstart'].forEach(type => {
+    window.addEventListener(type, stop, { passive: true });
+  });
+  window.addEventListener('keydown', event => {
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) stop();
+  });
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', stop);
+  });
+
+  const beginAfterOpening = () => {
+    if (started || !opening.classList.contains('hide')) return;
+    started = true;
+    window.setTimeout(start, 1800);
+  };
+
+  beginAfterOpening();
+  new MutationObserver(beginAfterOpening).observe(opening, {
+    attributes: true,
+    attributeFilter: ['class']
+  });
+
+  paintButton();
+})();
+</script>
 </body>
 </html>
