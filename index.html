@@ -217,7 +217,7 @@
           <h3>Minggu, 27 Desember 2026</h3>
           <p>08.00 WIB s/d Selesai</p>
           <hr>
-          <h4>Rumah Mempelai Wanita</h4>
+          <h4>Kediaman Mempelai Wanita</h4>
           <p>Jl. Dusun VI Kali Langit, Desa Bantan Pelita, Kecamatan Buay Pemuka Peliung, Kabupaten Ogan Komering Ulu Timur.<br>Sumatera Selatan</p>
           <a class="map-button" href="https://maps.app.goo.gl/L8TQxabqYso5nugr5" target="_blank" rel="noopener">Lihat Lokasi</a>
         </article>
@@ -227,7 +227,7 @@
           <h3>Minggu, 27 Desember 2026</h3>
           <p>10.00 WIB s/d Selesai</p>
           <hr>
-          <h4>Rumah Mempelai Wanita</h4>
+          <h4>Kediaman Mempelai Wanita</h4>
           <p>Jl. Dusun VI Kali Langit, Desa Bantan Pelita, Kecamatan Buay Pemuka Peliung, Kabupaten Ogan Komering Ulu Timur.<br>Sumatera Selatan</p>
           <a class="map-button" href="https://maps.app.goo.gl/L8TQxabqYso5nugr5" target="_blank" rel="noopener">Lihat Lokasi</a>
         </article>
@@ -375,14 +375,19 @@
   });
 
   // Manual scrolling pauses auto-scroll so it never fights the visitor.
-  window.addEventListener('wheel', stop, { passive: true });
+  const isControlEvent = event => toggle.contains(event.target) || musicToggle.contains(event.target);
+
+  window.addEventListener('wheel', event => {
+    if (!isControlEvent(event)) stop();
+  }, { passive: true });
   window.addEventListener('touchstart', event => {
-    if (!toggle.contains(event.target) && !musicToggle.contains(event.target)) stop();
+    if (!isControlEvent(event)) stop();
   }, { passive: true });
   window.addEventListener('keydown', event => {
-    if (toggle.contains(event.target) || musicToggle.contains(event.target)) return;
+    if (isControlEvent(event)) return;
     if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) stop();
   });
+  musicToggle.addEventListener('touchstart', event => event.stopPropagation(), { passive: true });
   document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', stop);
   });

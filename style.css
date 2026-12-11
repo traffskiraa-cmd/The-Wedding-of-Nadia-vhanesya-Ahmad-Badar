@@ -3415,6 +3415,20 @@ textarea:focus-visible {
 }
 
 @media (max-width: 800px) {
+  body.locked main,
+  body.locked main * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body.locked .opening *,
+  body.locked .opening *::before,
+  body.locked .opening *::after,
+  body.locked .opening::before,
+  body.locked .opening::after {
+    animation: none !important;
+  }
+
   body.locked .wedding-petals,
   body.locked .wedding-glow,
   body.locked .falling-petals,
@@ -3426,15 +3440,10 @@ textarea:focus-visible {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: linear-gradient(145deg, rgba(25, 45, 35, .94), rgba(39, 43, 53, .92));
-    box-shadow: 0 18px 42px rgba(12, 19, 17, .3);
+    box-shadow: 0 8px 20px rgba(12, 19, 17, .24);
   }
 
-  .opening-petals span {
-    box-shadow: none;
-    animation-duration: 32s;
-  }
-
-  .opening-petals span:nth-child(n+4) {
+  .opening-petals {
     display: none;
   }
 
